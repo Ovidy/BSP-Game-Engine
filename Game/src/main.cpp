@@ -38,11 +38,13 @@ int main()
     player.add_component<TransformComponent>( glm::vec3(6.0f, CAM_HEIGHT + 2.0f, 5.0f));
     player.add_component<VelocityComponent >();
 
+
+    // Setup player character controller component
     auto &controller = player.add_component<CharacterControllerComponent>();
-        controller.radius = 0.5f;
-        controller.height = CAM_HEIGHT;
-        controller.speed = 5.0f;
-        controller.sensitivity = 9.0f;
+    controller.radius = 0.5f;
+    controller.height = CAM_HEIGHT;
+    controller.speed = 5.0f;
+    controller.sensitivity = 9.0f;
 
     // Resource loading
     SearchAndSetResourceDir("Game/resources");
