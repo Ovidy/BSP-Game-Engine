@@ -39,7 +39,7 @@ CREATE TABLE `activities` (
   KEY `activities_key_index` (`type`),
   KEY `activities_created_at_index` (`created_at`),
   KEY `activities_ip_index` (`ip`)
-) ENGINE=InnoDB AUTO_INCREMENT=60 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=64 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -108,7 +108,11 @@ INSERT INTO `activities` VALUES
 (56,'chapter_create','(19) Chapter 2: Hello World!',1,'10.89.6.2',19,'chapter','2026-11-22 21:11:37','2026-11-22 21:11:37'),
 (57,'page_create','(20) Project Setup',1,'10.89.6.2',20,'page','2026-11-22 21:12:15','2026-11-22 21:12:15'),
 (58,'page_create','(21) Creating a Simple Game',1,'10.89.6.2',21,'page','2026-11-22 21:13:12','2026-11-22 21:13:12'),
-(59,'page_create','(22) Running & Controls Reference',1,'10.89.6.2',22,'page','2026-11-22 21:14:05','2026-11-22 21:14:05');
+(59,'page_create','(22) Running & Controls Reference',1,'10.89.6.2',22,'page','2026-11-22 21:14:05','2026-11-22 21:14:05'),
+(60,'bookshelf_update','(3) Engine Fundamentals',1,'10.89.6.2',3,'bookshelf','2026-11-22 21:33:01','2026-11-22 21:33:01'),
+(61,'book_update','(11) Getting Started',1,'10.89.6.2',11,'book','2026-11-22 21:33:38','2026-11-22 21:33:38'),
+(62,'chapter_update','(13) Chapter 1: Engine Structure',1,'10.89.6.2',13,'chapter','2026-11-22 21:34:00','2026-11-22 21:34:00'),
+(63,'chapter_update','(19) Chapter 2: Hello World!',1,'10.89.6.2',19,'chapter','2026-11-22 21:34:20','2026-11-22 21:34:20');
 /*!40000 ALTER TABLE `activities` ENABLE KEYS */;
 UNLOCK TABLES;
 COMMIT;
@@ -209,8 +213,7 @@ SET @OLD_AUTOCOMMIT=@@AUTOCOMMIT, @@AUTOCOMMIT=0;
 LOCK TABLES `bookshelves_books` WRITE;
 /*!40000 ALTER TABLE `bookshelves_books` DISABLE KEYS */;
 INSERT INTO `bookshelves_books` VALUES
-(3,2,0),
-(3,11,1);
+(3,11,0);
 /*!40000 ALTER TABLE `bookshelves_books` ENABLE KEYS */;
 UNLOCK TABLES;
 COMMIT;
@@ -391,7 +394,7 @@ LOCK TABLES `entities` WRITE;
 /*!40000 ALTER TABLE `entities` DISABLE KEYS */;
 INSERT INTO `entities` VALUES
 (2,'book','Getting Started','getting-started',NULL,NULL,NULL,'2026-05-04 13:06:58','2026-11-22 21:06:13','2026-11-22 21:06:13',1,1,1),
-(3,'bookshelf','Engine Fundamentals','engine-fundamentals',NULL,NULL,NULL,'2026-05-04 13:10:56','2026-05-04 13:10:56',NULL,1,1,1),
+(3,'bookshelf','Engine Fundamentals','engine-fundamentals',NULL,NULL,NULL,'2026-05-04 13:10:56','2026-11-22 21:33:01',NULL,1,1,1),
 (4,'chapter','Chapter 1: Engine Structure','chapter-1-engine-structure',2,NULL,2,'2026-05-04 13:58:02','2026-11-22 21:06:13','2026-11-22 21:06:13',1,1,1),
 (5,'page','Overview','overview',2,4,1,'2026-05-04 13:58:10','2026-11-22 21:06:13','2026-11-22 21:06:13',1,1,1),
 (6,'page','Directory Structure','directory-structure',2,4,2,'2026-05-04 14:10:03','2026-11-22 21:06:13','2026-11-22 21:06:13',1,1,1),
@@ -399,15 +402,15 @@ INSERT INTO `entities` VALUES
 (8,'chapter','Chapter 2: Hello World!','chapter-2-hello-world',2,NULL,3,'2026-05-04 15:46:34','2026-11-22 21:06:13','2026-11-22 21:06:13',1,1,1),
 (9,'page','Summary','summary',2,4,3,'2026-05-04 15:47:32','2026-11-22 21:06:13','2026-11-22 21:06:13',1,1,1),
 (10,'page','Creating a Simple Game','creating-a-simple-game',2,8,4,'2026-05-05 05:57:55','2026-11-22 21:06:13','2026-11-22 21:06:13',1,1,1),
-(11,'book','Getting Started','getting-started',NULL,NULL,NULL,'2026-11-22 21:06:29','2026-11-22 21:06:29',NULL,1,1,1),
+(11,'book','Getting Started','getting-started',NULL,NULL,NULL,'2026-11-22 21:06:29','2026-11-22 21:33:38',NULL,1,1,1),
 (12,'page','New Page','',11,NULL,NULL,'2026-11-22 21:06:30','2026-11-22 21:07:26','2026-11-22 21:07:26',1,1,1),
-(13,'chapter','Chapter 1: Engine Structure','chapter-1-engine-structure',11,NULL,2,'2026-11-22 21:07:14','2026-11-22 21:07:14',NULL,1,1,1),
+(13,'chapter','Chapter 1: Engine Structure','chapter-1-engine-structure',11,NULL,2,'2026-11-22 21:07:14','2026-11-22 21:34:00',NULL,1,1,1),
 (14,'page','Overview','overview',11,13,1,'2026-11-22 21:07:29','2026-11-22 21:09:37',NULL,1,1,1),
 (15,'page','Directory Structure','directory-structure',11,13,2,'2026-11-22 21:08:46','2026-11-22 21:09:16',NULL,1,1,1),
 (16,'page','Coordinate Systems & Conventions','coordinate-systems-conventions',11,13,3,'2026-11-22 21:09:45','2026-11-22 21:10:15',NULL,1,1,1),
 (17,'page','Summary','summary',11,13,4,'2026-11-22 21:10:20','2026-11-22 21:10:36',NULL,1,1,1),
 (18,'page','New Page','',11,NULL,NULL,'2026-11-22 21:11:00','2026-11-22 21:11:24','2026-11-22 21:11:24',1,1,1),
-(19,'chapter','Chapter 2: Hello World!','chapter-2-hello-world',11,NULL,3,'2026-11-22 21:11:37','2026-11-22 21:11:37',NULL,1,1,1),
+(19,'chapter','Chapter 2: Hello World!','chapter-2-hello-world',11,NULL,3,'2026-11-22 21:11:37','2026-11-22 21:34:20',NULL,1,1,1),
 (20,'page','Project Setup','project-setup',11,19,1,'2026-11-22 21:11:44','2026-11-22 21:12:15',NULL,1,1,1),
 (21,'page','Creating a Simple Game','creating-a-simple-game',11,19,2,'2026-11-22 21:12:20','2026-11-22 21:13:12',NULL,1,1,1),
 (22,'page','Running & Controls Reference','running-controls-reference',11,19,3,'2026-11-22 21:13:34','2026-11-22 21:14:05',NULL,1,1,1);
@@ -444,12 +447,12 @@ LOCK TABLES `entity_container_data` WRITE;
 /*!40000 ALTER TABLE `entity_container_data` DISABLE KEYS */;
 INSERT INTO `entity_container_data` VALUES
 (2,'book','This book describes how to set up a environment setup for the engine.\r\n','<p>This book describes how to set up a environment setup for the engine.</p><p><br></p>',NULL,NULL,NULL),
-(3,'bookshelf','This shelf describes the main fundamentals of using the game engine.\r\n','<p>This shelf describes the main fundamentals of using the game engine.</p><p><br></p>',NULL,NULL,NULL),
+(3,'bookshelf','Core concepts, architecture, setup guides, and deep dives into every subsystem of BSP Game Engine—from project structure and your first playable scene to ECS, Binary Space Partitioning, 3D rendering, physics, and input.','<p><span>Core concepts, architecture, setup guides, and deep dives into every subsystem of BSP Game Engine—from project structure and your first playable scene to ECS, Binary Space Partitioning, 3D rendering, physics, and input.</span><br></p>',NULL,NULL,NULL),
 (4,'chapter','This chapter explains the main project structure of the engine, main technologies, and how they are related to one another.\r\n','<p>This chapter explains the main project structure of the engine, main technologies, and how they are related to one another.</p><p><br></p>',NULL,NULL,NULL),
 (8,'chapter','Create a basic project with a prepared world map and objects.\r\n','<p>Create a basic project with a prepared world map and objects.</p><p><br></p>',NULL,NULL,NULL),
-(11,'book','','<p><br></p>',NULL,NULL,NULL),
-(13,'chapter','','<p><br></p>',NULL,NULL,NULL),
-(19,'chapter','','<p><br></p>',NULL,NULL,NULL);
+(11,'book','Everything you need to understand the engine\'s layout, compile the workspace on Windows, macOS, or Linux, and build your first playable 3D BSP scene in `main.cpp`.','<p><span>Everything you need to understand the engine\'s layout, compile the workspace on Windows, macOS, or Linux, and build your first playable 3D BSP scene in </span><span>`main.cpp`</span><span>.</span></p>',NULL,NULL,NULL),
+(13,'chapter','High-level overview of BSP Game Engine\'s goals, technology stack, repository layout, and 2D/3D coordinate conventions.','<p><span>High-level overview of BSP Game Engine\'s goals, technology stack, repository layout, and 2D/3D coordinate conventions.</span></p>',NULL,NULL,NULL),
+(19,'chapter','Step-by-step instructions to generate build files with Premake5, compile the engine, build a playable scene from scratch in `main.cpp`, and explore the built-in controls.','<p><span>Step-by-step instructions to generate build files with Premake5, compile the engine, build a playable scene from scratch in </span><span>`main.cpp`</span><span>, and explore the built-in controls.</span></p>',NULL,NULL,NULL);
 /*!40000 ALTER TABLE `entity_container_data` ENABLE KEYS */;
 UNLOCK TABLES;
 COMMIT;
@@ -1497,7 +1500,7 @@ CREATE TABLE `search_terms` (
   KEY `search_terms_entity_type_index` (`entity_type`),
   KEY `search_terms_entity_type_entity_id_index` (`entity_type`,`entity_id`),
   KEY `search_terms_score_index` (`score`)
-) ENGINE=InnoDB AUTO_INCREMENT=6314 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=6429 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -1508,20 +1511,6 @@ SET @OLD_AUTOCOMMIT=@@AUTOCOMMIT, @@AUTOCOMMIT=0;
 LOCK TABLES `search_terms` WRITE;
 /*!40000 ALTER TABLE `search_terms` DISABLE KEYS */;
 INSERT INTO `search_terms` VALUES
-(41,'Engine','bookshelf',3,48),
-(42,'Fundamentals','bookshelf',3,48),
-(43,'This','bookshelf',3,1),
-(44,'shelf','bookshelf',3,1),
-(45,'describes','bookshelf',3,1),
-(46,'the','bookshelf',3,2),
-(47,'main','bookshelf',3,1),
-(48,'fundamentals','bookshelf',3,1),
-(49,'of','bookshelf',3,1),
-(50,'using','bookshelf',3,1),
-(51,'game','bookshelf',3,1),
-(52,'engine','bookshelf',3,1),
-(53,'\r','bookshelf',3,1),
-(54,'engine.\r','bookshelf',3,1),
 (101,'Getting','book',2,48),
 (102,'Started','book',2,48),
 (103,'This','book',2,1),
@@ -2343,12 +2332,6 @@ INSERT INTO `search_terms` VALUES
 (3962,'resulting','page',10,1),
 (3963,'done','page',10,1),
 (3964,'right','page',10,1),
-(3965,'Getting','book',11,48),
-(3966,'Started','book',11,48),
-(3967,'Chapter','chapter',13,48),
-(3968,'1','chapter',13,48),
-(3969,'Engine','chapter',13,48),
-(3970,'Structure','chapter',13,48),
 (4296,'Directory','page',15,45),
 (4297,'Structure','page',15,40),
 (4298,'You','page',15,1),
@@ -3347,10 +3330,6 @@ INSERT INTO `search_terms` VALUES
 (5291,'main','page',17,1),
 (5292,'cpp','page',17,1),
 (5293,'main.cpp','page',17,1),
-(5294,'Chapter','chapter',19,48),
-(5295,'2','chapter',19,48),
-(5296,'Hello','chapter',19,48),
-(5297,'World','chapter',19,48),
 (5298,'Project','page',20,41),
 (5299,'Setup','page',20,40),
 (5300,'The','page',20,1),
@@ -4366,7 +4345,122 @@ INSERT INTO `search_terms` VALUES
 (6310,'rendering','page',22,1),
 (6311,'pipeline','page',22,1),
 (6312,'physics','page',22,1),
-(6313,'engine','page',22,1);
+(6313,'engine','page',22,1),
+(6314,'Engine','bookshelf',3,48),
+(6315,'Fundamentals','bookshelf',3,48),
+(6316,'Core','bookshelf',3,1),
+(6317,'concepts','bookshelf',3,1),
+(6318,'architecture','bookshelf',3,1),
+(6319,'setup','bookshelf',3,1),
+(6320,'guides','bookshelf',3,1),
+(6321,'and','bookshelf',3,3),
+(6322,'deep','bookshelf',3,1),
+(6323,'dives','bookshelf',3,1),
+(6324,'into','bookshelf',3,1),
+(6325,'every','bookshelf',3,1),
+(6326,'subsystem','bookshelf',3,1),
+(6327,'of','bookshelf',3,1),
+(6328,'BSP','bookshelf',3,1),
+(6329,'Game','bookshelf',3,1),
+(6330,'Engine—from','bookshelf',3,1),
+(6331,'project','bookshelf',3,1),
+(6332,'structure','bookshelf',3,1),
+(6333,'your','bookshelf',3,1),
+(6334,'first','bookshelf',3,1),
+(6335,'playable','bookshelf',3,1),
+(6336,'scene','bookshelf',3,1),
+(6337,'to','bookshelf',3,1),
+(6338,'ECS','bookshelf',3,1),
+(6339,'Binary','bookshelf',3,1),
+(6340,'Space','bookshelf',3,1),
+(6341,'Partitioning','bookshelf',3,1),
+(6342,'3D','bookshelf',3,1),
+(6343,'rendering','bookshelf',3,1),
+(6344,'physics','bookshelf',3,1),
+(6345,'input','bookshelf',3,1),
+(6346,'Getting','book',11,48),
+(6347,'Started','book',11,48),
+(6348,'Everything','book',11,1),
+(6349,'you','book',11,1),
+(6350,'need','book',11,1),
+(6351,'to','book',11,1),
+(6352,'understand','book',11,1),
+(6353,'the','book',11,2),
+(6354,'engine','book',11,1),
+(6355,'s','book',11,1),
+(6356,'layout','book',11,1),
+(6357,'compile','book',11,1),
+(6358,'workspace','book',11,1),
+(6359,'on','book',11,1),
+(6360,'Windows','book',11,1),
+(6361,'macOS','book',11,1),
+(6362,'or','book',11,1),
+(6363,'Linux','book',11,1),
+(6364,'and','book',11,1),
+(6365,'build','book',11,1),
+(6366,'your','book',11,1),
+(6367,'first','book',11,1),
+(6368,'playable','book',11,1),
+(6369,'3D','book',11,1),
+(6370,'BSP','book',11,1),
+(6371,'scene','book',11,1),
+(6372,'in','book',11,1),
+(6373,'main','book',11,1),
+(6374,'cpp','book',11,1),
+(6375,'main.cpp','book',11,1),
+(6376,'Chapter','chapter',13,48),
+(6377,'1','chapter',13,48),
+(6378,'Engine','chapter',13,49),
+(6379,'Structure','chapter',13,48),
+(6380,'High','chapter',13,1),
+(6381,'level','chapter',13,1),
+(6382,'High-level','chapter',13,1),
+(6383,'overview','chapter',13,1),
+(6384,'of','chapter',13,1),
+(6385,'BSP','chapter',13,1),
+(6386,'Game','chapter',13,1),
+(6387,'s','chapter',13,1),
+(6388,'goals','chapter',13,1),
+(6389,'technology','chapter',13,1),
+(6390,'stack','chapter',13,1),
+(6391,'repository','chapter',13,1),
+(6392,'layout','chapter',13,1),
+(6393,'and','chapter',13,1),
+(6394,'2D/3D','chapter',13,1),
+(6395,'coordinate','chapter',13,1),
+(6396,'conventions','chapter',13,1),
+(6397,'Chapter','chapter',19,48),
+(6398,'2','chapter',19,48),
+(6399,'Hello','chapter',19,48),
+(6400,'World','chapter',19,48),
+(6401,'Step','chapter',19,1),
+(6402,'by','chapter',19,1),
+(6403,'step','chapter',19,1),
+(6404,'Step-by-step','chapter',19,1),
+(6405,'instructions','chapter',19,1),
+(6406,'to','chapter',19,1),
+(6407,'generate','chapter',19,1),
+(6408,'build','chapter',19,2),
+(6409,'files','chapter',19,1),
+(6410,'with','chapter',19,1),
+(6411,'Premake5','chapter',19,1),
+(6412,'compile','chapter',19,1),
+(6413,'the','chapter',19,2),
+(6414,'engine','chapter',19,1),
+(6415,'a','chapter',19,1),
+(6416,'playable','chapter',19,1),
+(6417,'scene','chapter',19,1),
+(6418,'from','chapter',19,1),
+(6419,'scratch','chapter',19,1),
+(6420,'in','chapter',19,2),
+(6421,'main','chapter',19,1),
+(6422,'cpp','chapter',19,1),
+(6423,'main.cpp','chapter',19,1),
+(6424,'and','chapter',19,1),
+(6425,'explore','chapter',19,1),
+(6426,'built','chapter',19,1),
+(6427,'built-in','chapter',19,1),
+(6428,'controls','chapter',19,1);
 /*!40000 ALTER TABLE `search_terms` ENABLE KEYS */;
 UNLOCK TABLES;
 COMMIT;
@@ -4710,7 +4804,7 @@ LOCK TABLES `views` WRITE;
 /*!40000 ALTER TABLE `views` DISABLE KEYS */;
 INSERT INTO `views` VALUES
 (2,1,2,'book',39,'2026-05-04 13:06:58','2026-11-22 21:06:02'),
-(3,1,3,'bookshelf',24,'2026-05-04 13:10:56','2026-11-22 21:23:15'),
+(3,1,3,'bookshelf',25,'2026-05-04 13:10:56','2026-11-22 21:33:01'),
 (4,1,4,'chapter',19,'2026-05-04 13:58:02','2026-11-08 18:17:05'),
 (5,1,5,'page',14,'2026-05-04 13:58:31','2026-11-22 20:36:51'),
 (6,1,6,'page',13,'2026-05-04 14:11:48','2026-11-08 18:20:03'),
@@ -4718,13 +4812,13 @@ INSERT INTO `views` VALUES
 (8,1,8,'chapter',15,'2026-05-04 15:46:34','2026-11-08 18:20:11'),
 (9,1,9,'page',7,'2026-05-04 15:48:51','2026-11-08 18:20:10'),
 (10,1,10,'page',15,'2026-05-05 05:58:21','2026-11-22 17:12:28'),
-(11,1,11,'book',11,'2026-11-22 21:06:29','2026-11-22 21:23:08'),
-(12,1,13,'chapter',9,'2026-11-22 21:07:14','2026-11-22 21:23:10'),
+(11,1,11,'book',15,'2026-11-22 21:06:29','2026-11-22 21:34:05'),
+(12,1,13,'chapter',12,'2026-11-22 21:07:14','2026-11-22 21:34:00'),
 (13,1,14,'page',5,'2026-11-22 21:08:38','2026-11-22 21:16:08'),
 (14,1,15,'page',2,'2026-11-22 21:09:16','2026-11-22 21:19:53'),
 (15,1,16,'page',2,'2026-11-22 21:10:15','2026-11-22 21:20:27'),
 (16,1,17,'page',3,'2026-11-22 21:10:36','2026-11-22 21:21:03'),
-(17,1,19,'chapter',7,'2026-11-22 21:11:37','2026-11-22 21:21:17'),
+(17,1,19,'chapter',9,'2026-11-22 21:11:37','2026-11-22 21:34:20'),
 (18,1,20,'page',2,'2026-11-22 21:12:15','2026-11-22 21:21:18'),
 (19,1,21,'page',3,'2026-11-22 21:13:12','2026-11-22 21:22:58'),
 (20,1,22,'page',2,'2026-11-22 21:14:05','2026-11-22 21:22:53');
@@ -4843,4 +4937,4 @@ SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*M!100616 SET NOTE_VERBOSITY=@OLD_NOTE_VERBOSITY */;
 
--- Dump completed on 2026-11-22 21:25:45
+-- Dump completed on 2026-11-22 21:34:43
