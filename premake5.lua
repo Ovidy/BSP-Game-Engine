@@ -1,5 +1,5 @@
 -- Export Compile Commands module for clangd support
-require "ecc/ecc"
+require "build/ecc/ecc"
 
 newoption
 {
@@ -274,8 +274,8 @@ if (downloadRaylib) then
         }
 
         cdialect "C17"
-        cppdialect "C++17"
-        flags { "ShadowedVariables"}
+        cppdialect "C++20"
+        --flags { "ShadowedVariables"}
         platform_defines()
 
         filter "action:vs*"
@@ -391,7 +391,7 @@ if (downloadRaylib) then
         links {"BSPEngine", "raylib"}
 
         cdialect "C17"
-        cppdialect "C++17"
+        cppdialect "C++20"
         platform_defines()
 
         filter "action:vs*"
